@@ -73,7 +73,7 @@ DOTFILES=$(dirname "$(realpath "$0")")
 
 if [[ -n "${HOMEBREW_PREFIX:-}" ]]; then
     echo "*** Installing extra tools via Homebrew"
-    brew install -yq rg eza bat lesspipe fzf lazygit fd starship micro zsh-patina
+    brew install -yq rg eza bat lesspipe fzf lazygit fd starship micro zsh-patina emacs
     if [[ "$(uname -s)" == "Darwin" ]]; then
         echo "*** MacOS-specific install"
         brew install -yq coreutils grep findutils gnu-sed gnu-tar gawk git nano
@@ -94,8 +94,7 @@ fi
 echo "*** Creating links"
 $LN -rfs "$DOTFILES/emacs.d" "$HOME/.emacs.d"
 mkdir -p "$HOME/.config"
-$LN -rfs --target-directory="$HOME/.config" "$DOTFILES/config/*"
-$LN -rfs "$DOTFILES/bin/edit" "$HOME_BIN_DIR/edit"
+$LN -rfs --target-directory="$HOME/.config" "$DOTFILES"/config/*
 
 echo "*** Installing zsh dotfiles"
 mkdir -p "$HOME/.config/zsh"

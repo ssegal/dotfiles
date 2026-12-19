@@ -12,4 +12,4 @@ else
     git clone --recurse-submodules https://github.com/ssegal/dotfiles $HOME/.dotfiles
 fi
 
-exec $HOME/.dotfiles/install.zsh
+exec $HOME/.dotfiles/install.zsh --brew

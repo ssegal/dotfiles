@@ -1,6 +1,6 @@
 #cloud-config
 
-# Configuration for Ubuntu 22.04 (jammy)
+# Configuration for Ubuntu 26.04 (resolute)
 
 users:
   - name: ssegal
@@ -12,9 +12,7 @@ users:
 apt:
   preserve_sources_list: true
   sources:
-    ignored1:
-      source: "ppa:ubuntuhandbook1/emacs"
-    ignored2:
+    git:
       source: "ppa:git-core/ppa"
     docker.list:
       source: deb https://download.docker.com/linux/ubuntu $RELEASE stable
@@ -28,10 +26,8 @@ packages:
   - zsh
   - build-essential
   - git
-  - emacs-nox
   - tmux
   - colorize
-  - ripgrep
   - pkg-config
   - procps
   - curl
@@ -40,5 +36,8 @@ packages:
   - docker-ce
   - docker-ce-cli
 runcmd:
-  - curl -L https://raw.githubusercontent.com/ssegal/dotfiles/stuff/cloud-init/home-provision.sh | sudo --set-home --non-interactive --user=ssegal /bin/bash
+  - curl -fsSL https://tailscale.com/install.sh | sh
+  - tailscale up --ssh --auth-key=PUT_AUTH_KEY_HERE
+  - curl -fsSL https://raw.githubusercontent.com/ssegal/dotfiles/stuff/cloud-init/home-provision.sh | sudo --set-home --non-interactive --user=ssegal /bin/bash
+
 package_reboot_if_required: true
