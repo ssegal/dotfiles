@@ -73,7 +73,7 @@ DOTFILES=$(dirname "$(realpath "$0")")
 
 if [[ -n "${HOMEBREW_PREFIX:-}" ]]; then
     echo "*** Installing extra tools via Homebrew"
-    brew install -yq rg eza bat lesspipe fzf lazygit fd starship micro zsh-patina emacs
+    brew install -yq rg eza bat lesspipe fzf lazygit fd starship micro zsh-patina emacs gh
     if [[ "$(uname -s)" == "Darwin" ]]; then
         echo "*** MacOS-specific install"
         brew install -yq coreutils grep findutils gnu-sed gnu-tar gawk git nano
