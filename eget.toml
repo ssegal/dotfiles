@@ -8,7 +8,7 @@ asset_filters = ["musl"]
 asset_filters = ["gnu.tar.gz"]
 
 ["sharkdp/bat"]
-asset_filters = ["aarch64-unknown-linux-musl"]
+asset_filters = ["musl.tar.gz"]
 
 ["sharkdp/fd"]
 asset_filters = ["musl"]
