@@ -1,6 +1,11 @@
-#!/bin/false
-# -*- mode: sh; sh-shell: zsh; -*-
+#!/bin/zsh
 # shellcheck disable=all
+
+# Abort immediately if executed directly instead of sourced
+if [[ $ZSH_EVAL_CONTEXT != *:file* ]]; then
+    print -u2 "Error: ${0:t} must be sourced, not executed."
+    exit 1
+fi
 
 typeset -U path PATH
 typeset -U pkg_config_path PKG_CONFIG_PATH

@@ -1,6 +1,11 @@
-#!/bin/false
-# -*- mode: sh; sh-shell: zsh -*-
+#!/bin/zsh
 # shellcheck disable=all
+
+# Abort immediately if executed directly instead of sourced
+if [[ $ZSH_EVAL_CONTEXT != *:file* ]]; then
+    print -u2 "Error: ${0:t} must be sourced, not executed."
+    exit 1
+fi
 
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
