@@ -79,7 +79,8 @@ fi
 alias e="$EDITOR"
 alias ec="emacsclient"
 
-export EMAIL="ssegal127@gmail.com"
+export NAME="Stephen Segal"
+export EMAIL="${EMAIL:-ssegal127@gmail.com}"
 export TZ="America/New_York"
 
 # Set up agent forwarding in WSL
